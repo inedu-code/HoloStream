@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Holostream.ai | Immersive Streaming Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff3366;
+            --primary-dark: #ff6b3d;
+            --secondary: #7928ca;
+            --accent: #00d4ff;
+            --gradient-1: linear-gradient(135deg, #ff3366, #ff6b3d);
+            --gradient-2: linear-gradient(135deg, #7928ca, #00d4ff);
+            --gradient-3: linear-gradient(135deg, #ff3366, #7928ca);
+            --text: #1a1a2e;
+            --text-light: #4a4a6a;
+            --background: #ffffff;
+            --border: rgba(0, 0, 0, 0.08);
+            --section-bg: #fafaff;
+            --card-bg: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: white;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 16px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            background: var(--gradient-3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 28px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+        
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+        
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--text);
+            cursor: pointer;
+            z-index: 1001;
+        }
+        
+        /* Mobile Menu Overlay */
+        .mobile-menu-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .mobile-menu-overlay.active {
+            display: block;
+            opacity: 1;
+        }
+        
+        /* Mobile Menu Panel */
+        .mobile-menu-panel {
+            position: fixed;
+            top: 0;
+            right: -320px;
+            width: 320px;
+            height: 100%;
+            background: white;
+            z-index: 1000;
+            padding: 100px 30px 40px;
+            transition: right 0.3s ease;
+            box-shadow: -5px 0 30px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .mobile-menu-panel.active {
+            right: 0;
+        }
+        
+        .mobile-menu-panel .nav-links-mobile {
+            display: flex;
+            flex-direction: column;
+            list-style: none;
+            gap: 25px;
+            flex: 1;
+        }
+        
+        .mobile-menu-panel .nav-links-mobile a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            display: block;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .mobile-menu-panel .nav-links-mobile a:hover,
+        .mobile-menu-panel .nav-links-mobile a.active {
+            color: var(--primary);
+            padding-left: 10px;
+        }
+        
+        .mobile-menu-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: var(--text);
+            cursor: pointer;
+        }
+        
+        .mobile-cta {
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 30px;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 51, 102, 0.3);
+        }
+        
+        .mobile-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 51, 102, 0.4);
+        }
+        
+        .cta-button {
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 15px;
+            box-shadow: 0 4px 15px rgba(255, 51, 102, 0.3);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 51, 102, 0.4);
+        }
+        
+        /* Page Header */
+        .page-header {
+            padding: 140px 0 60px;
+            background: linear-gradient(135deg, rgba(255, 51, 102, 0.03), rgba(121, 40, 202, 0.03));
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: var(--gradient-3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .page-header p {
+            font-size: 18px;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* About Intro */
+        .about-intro {
+            padding: 80px 0;
+        }
+        
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .intro-content h2 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .intro-content p {
+            font-size: 16px;
+            color: var(--text-light);
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+        
+        .intro-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .intro-stat {
+            text-align: center;
+        }
+        
+        .intro-stat .number {
+            font-size: 36px;
+            font-weight: 800;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+        }
+        
+        .intro-stat .label {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-top: 8px;
+        }
+        
+        .intro-image {
+            position: relative;
+        }
+        
+        .intro-image img {
+            width: 100%;
+            height: 300px;
+            border-radius: 24px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Services Overview */
+        .services-overview {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #fafaff, #fff0f3);
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(255, 51, 102, 0.1), rgba(121, 40, 202, 0.1));
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 51, 102, 0.2);
+        }
+        
+        .section-header h2 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: var(--gradient-3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .service-showcase {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+        
+        .service-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            background: white;
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .service-item.reverse {
+            direction: rtl;
+        }
+        
+        .service-item.reverse .service-content {
+            direction: ltr;
+        }
+        
+        .service-content h3 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .service-content p {
+            font-size: 16px;
+            color: var(--text-light);
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+        
+        .service-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+        
+        .service-features li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            color: var(--text-light);
+            font-size: 15px;
+        }
+        
+        .service-features li i {
+            color: var(--primary);
+            margin-right: 12px;
+            font-size: 16px;
+        }
+        
+        .service-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-image img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .service-image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 51, 102, 0.2), rgba(121, 40, 202, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        /*.service-image:hover .service-image-overlay {
+            opacity: 1;
+        }*/
+        
+        .service-image-overlay i {
+            font-size: 60px;
+            color: white;
+            text-shadow: 0 0 20px rgba(255,255,255,0.5);
+        }
+        
+        /* Technology Stack */
+        .tech-stack {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .tech-card {
+            text-align: center;
+            padding: 30px;
+            background: var(--section-bg);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .tech-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 51, 102, 0.1);
+        }
+        
+        .tech-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 32px;
+        }
+        
+        .tech-card h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        
+        .tech-card p {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+        
+        /* Use Cases */
+        .use-cases {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #fafaff, #f0e6ff);
+        }
+        
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .case-card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .case-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(255, 51, 102, 0.1);
+        }
+        
+        .case-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            background: var(--gradient-2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 32px;
+        }
+        
+        .case-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+        
+        .case-card p {
+            color: var(--text-light);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+        
+        /* Why Choose Us */
+        .why-choose {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+        
+        .why-item {
+            display: flex;
+            gap: 20px;
+            padding: 30px;
+            background: var(--section-bg);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .why-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(255, 51, 102, 0.1);
+        }
+        
+        .why-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: white;
+            font-size: 24px;
+        }
+        
+        .why-content h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        
+        .why-content p {
+            color: var(--text-light);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 0;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+        
+        .cta-section h2 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .cta-section p {
+            font-size: 18px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        
+        .cta-section .cta-button {
+            background: white;
+            color: var(--primary);
+            padding: 16px 40px;
+            font-size: 18px;
+        }
+        
+        .cta-section .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: white;
+            padding: 80px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+        
+        .footer-logo {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .footer-description {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.7;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .footer-social a:hover {
+            background: var(--gradient-1);
+            transform: translateY(-3px);
+        }
+        
+        .footer-column h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: white;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+        
+        .footer-bottom {
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 13px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .intro-grid,
+            .service-item {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .service-item.reverse {
+                direction: ltr;
+            }
+            
+            .tech-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .cases-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .page-header h1 {
+                font-size: 42px;
+            }
+            
+            .intro-stats {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .service-item {
+                padding: 30px;
+            }
+            
+            .service-content h3 {
+                font-size: 28px;
+            }
+            
+            .tech-grid,
+            .cases-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">
+                    <i class="fas fa-hologram"></i>
+                    Holostream.ai
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html" class="active">About</a></li>
+                    <li><a href="index.html#features">Features</a></li>
+                    <li><a href="index.html#platform">Platform</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+                <button class="cta-button">Get Started</button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+    
+    <!-- Mobile Menu Panel -->
+    <div class="mobile-menu-panel" id="mobileMenuPanel">
+        <button class="mobile-menu-close" id="mobileMenuClose">
+            <i class="fas fa-times"></i>
+        </button>
+        <ul class="nav-links-mobile">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" class="active">About</a></li>
+            <li><a href="index.html#features">Features</a></li>
+            <li><a href="index.html#platform">Platform</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <button class="mobile-cta">Get Started</button>
+    </div>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>About</h1>
+            <p>We're on a mission to revolutionize live content creation through AI-powered immersive streaming technology.</p>
+        </div>
+    </section>
+
+    <!-- About Intro -->
+    <section class="about-intro">
+        <div class="container">
+            <div class="intro-grid">
+                <div class="intro-content">
+                    <h2>Redefining Live Streaming</h2>
+                    <p>Holostream.ai brings together the power of artificial intelligence, spatial computing, and augmented reality to create the most immersive live streaming platform in the world. We believe that content should not just be watched — it should be experienced.</p>
+                    <p>Founded in 2023 by a team of AI researchers, AR/VR engineers, and streaming experts, we've built a platform that makes holographic storytelling accessible to everyone — from independent creators to global brands.</p>
+                    
+                    <div class="intro-stats">
+                        <div class="intro-stat">
+                            <div class="number">50K+</div>
+                            <div class="label">Active Creators</div>
+                        </div>
+                        <div class="intro-stat">
+                            <div class="number">10M+</div>
+                            <div class="label">Streams Delivered</div>
+                        </div>
+                        <div class="intro-stat">
+                            <div class="number">98%</div>
+                            <div class="label">Satisfaction Rate</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="intro-image">
+                    <img src="Img/image (16).jpg" alt="Team working on immersive technology">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Overview -->
+    <section class="services-overview">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Our Services</span>
+                <h2>What We Offer</h2>
+                <p style="color: var(--text-light); max-width: 700px; margin: 0 auto;">Comprehensive immersive streaming solutions powered by cutting-edge AI technology.</p>
+            </div>
+            
+            <div class="service-showcase">
+                <!-- Service 1: AI-Generated Environments -->
+                <div class="service-item">
+                    <div class="service-content">
+                        <h3>AI-Generated 3D Environments</h3>
+                        <p>Create stunning virtual spaces in minutes with our AI-powered environment generator. Simply describe what you want, and our AI builds it for you in real-time.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check-circle"></i> Dynamic scene generation from text prompts</li>
+                            <li><i class="fas fa-check-circle"></i> Real-time environment adaptation based on content</li>
+                            <li><i class="fas fa-check-circle"></i> Thousands of customizable templates</li>
+                            <li><i class="fas fa-check-circle"></i> Physics-based lighting and materials</li>
+                            <li><i class="fas fa-check-circle"></i> Export to any platform or device</li>
+                        </ul>
+                        <button class="cta-button">Learn More</button>
+                    </div>
+                    <div class="service-image">
+                        <img src="Img/image (17).jpg" alt="AI-Generated 3D Environment">
+                        <div class="service-image-overlay">
+                            <i class="fas fa-cube"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 2: Holographic Streaming -->
+                <div class="service-item reverse">
+                    <div class="service-content">
+                        <h3>Holographic Video Overlays</h3>
+                        <p>Bring your content to life with holographic elements that appear to float in space. Perfect for product demos, educational content, and immersive presentations.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check-circle"></i> Real-time holographic overlay rendering</li>
+                            <li><i class="fas fa-check-circle"></i> Spatial tracking for perfect placement</li>
+                            <li><i class="fas fa-check-circle"></i> Interactive holograms viewers can manipulate</li>
+                            <li><i class="fas fa-check-circle"></i> Support for all major AR/VR devices</li>
+                            <li><i class="fas fa-check-circle"></i> Multi-user holographic collaboration</li>
+                        </ul>
+                        <button class="cta-button">Learn More</button>
+                    </div>
+                    <div class="service-image">
+                        <img src="Img/image (9).jpg" alt="Holographic Streaming">
+                        <div class="service-image-overlay">
+                            <i class="fas fa-vr-cardboard"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 3: Avatar Creation -->
+                <div class="service-item">
+                    <div class="service-content">
+                        <h3>Real-Time Avatar Creation</h3>
+                        <p>Create lifelike avatars that interact with your audience in real-time. Powered by advanced AI that captures your expressions, gestures, and voice.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check-circle"></i> Real-time facial expression tracking</li>
+                            <li><i class="fas fa-check-circle"></i> Full-body motion capture from webcam</li>
+                            <li><i class="fas fa-check-circle"></i> Voice synchronization and lip movement</li>
+                            <li><i class="fas fa-check-circle"></i> Customizable avatar designs</li>
+                            <li><i class="fas fa-check-circle"></i> Emotion and gesture recognition</li>
+                        </ul>
+                        <button class="cta-button">Learn More</button>
+                    </div>
+                    <div class="service-image">
+                        <img src="Img/image (18).jpg" alt="Avatar Creation">
+                        <div class="service-image-overlay">
+                            <i class="fas fa-user-astronaut"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 4: Multi-Device Streaming -->
+                <div class="service-item reverse">
+                    <div class="service-content">
+                        <h3>Multi-Device Compatibility</h3>
+                        <p>Reach your audience wherever they are. Our platform automatically optimizes streams for AR headsets, VR devices, mobile phones, and web browsers.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check-circle"></i> Automatic quality adaptation per device</li>
+                            <li><i class="fas fa-check-circle"></i> Support for all major AR/VR platforms</li>
+                            <li><i class="fas fa-check-circle"></i> Web streaming with no downloads required</li>
+                            <li><i class="fas fa-check-circle"></i> Mobile-optimized viewing experience</li>
+                            <li><i class="fas fa-check-circle"></i> Seamless cross-platform synchronization</li>
+                        </ul>
+                        <button class="cta-button">Learn More</button>
+                    </div>
+                    <div class="service-image">
+                        <img src="Img/image (2).jpg" alt="Multi-Device Streaming">
+                        <div class="service-image-overlay">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Stack -->
+    <section class="tech-stack">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Our Technology</span>
+                <h2>Powered by Cutting-Edge AI</h2>
+                <p style="color: var(--text-light); max-width: 700px; margin: 0 auto;">We leverage the latest advancements in artificial intelligence to deliver seamless immersive experiences.</p>
+            </div>
+            
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <div class="tech-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h4>Deep Learning</h4>
+                    <p>Advanced neural networks for real-time environment generation</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h4>Computer Vision</h4>
+                    <p>Real-time tracking and spatial awareness</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h4>Generative AI</h4>
+                    <p>Create environments from text descriptions</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <h4>Edge Computing</h4>
+                    <p>Low-latency processing for real-time interactions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases -->
+    <section class="use-cases">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Applications</span>
+                <h2>Where Our Technology Shines</h2>
+                <p style="color: var(--text-light); max-width: 700px; margin: 0 auto;">From virtual concerts to corporate training, our platform adapts to any industry.</p>
+            </div>
+            
+            <div class="cases-grid">
+                <div class="case-card">
+                    <div class="case-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h3>Virtual Concerts</h3>
+                    <p>Create immersive musical experiences where fans can interact with artists in 3D environments.</p>
+                </div>
+                <div class="case-card">
+                    <div class="case-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Education & Training</h3>
+                    <p>Transform learning with interactive 3D classrooms and hands-on virtual labs.</p>
+                </div>
+                <div class="case-card">
+                    <div class="case-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3>Corporate Events</h3>
+                    <p>Host engaging virtual conferences, product launches, and team meetings.</p>
+                </div>
+                <div class="case-card">
+                    <div class="case-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>Gaming</h3>
+                    <p>Create interactive gaming experiences with real-time avatar integration.</p>
+                </div>
+                <div class="case-card">
+                    <div class="case-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3>E-Commerce</h3>
+                    <p>Virtual showrooms where customers can interact with products in 3D.</p>
+                </div>
+                <div class="case-card">
+                    <div class="case-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Healthcare</h3>
+                    <p>Immersive therapy sessions and medical training simulations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-choose">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Why Choose Us</span>
+                <h2>The Holostream Advantage</h2>
+                <p style="color: var(--text-light); max-width: 700px; margin: 0 auto;">What makes our platform the best choice for immersive streaming.</p>
+            </div>
+            
+            <div class="why-grid">
+                <div class="why-item">
+                    <div class="why-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="why-content">
+                        <h3>Lightning Fast</h3>
+                        <p>Our edge computing infrastructure ensures sub-100ms latency for real-time interactions.</p>
+                    </div>
+                </div>
+                <div class="why-item">
+                    <div class="why-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="why-content">
+                        <h3>Enterprise Security</h3>
+                        <p>Bank-level encryption and security protocols to protect your content and data.</p>
+                    </div>
+                </div>
+                <div class="why-item">
+                    <div class="why-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="why-content">
+                        <h3>Scalable Infrastructure</h3>
+                        <p>From solo creators to global events with millions of viewers, we scale with you.</p>
+                    </div>
+                </div>
+                <div class="why-item">
+                    <div class="why-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <div class="why-content">
+                        <h3>24/7 Support</h3>
+                        <p>Dedicated support team available around the clock to help you succeed.</p>
+                    </div>
+                </div>
+                <div class="why-item">
+                    <div class="why-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="why-content">
+                        <h3>Developer Friendly</h3>
+                        <p>Comprehensive API and SDKs for custom integrations and advanced use cases.</p>
+                    </div>
+                </div>
+                <div class="why-item">
+                    <div class="why-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div class="why-content">
+                        <h3>Global CDN</h3>
+                        <p>Content delivery network with edge locations worldwide for optimal performance.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Transform Your Streaming?</h2>
+            <p>Join thousands of creators and businesses already using Holostream.ai to deliver immersive experiences.</p>
+            <button class="cta-button">Start Your Free Trial</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <div class="footer-logo">
+                        <i class="fas fa-hologram"></i>
+                        Holostream.ai
+                    </div>
+                    <p class="footer-description">Live. Lifelike. Limitless. Revolutionizing immersive streaming with AI-powered 3D experiences.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Product</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">Platform</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">API</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Tutorials</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Partners</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Holostream.ai. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Functionality
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+        const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+        const mobileMenuPanel = document.getElementById('mobileMenuPanel');
+        const mobileCta = document.querySelector('.mobile-cta');
+
+        function openMobileMenu() {
+            mobileMenuOverlay.classList.add('active');
+            mobileMenuPanel.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileMenu() {
+            mobileMenuOverlay.classList.remove('active');
+            mobileMenuPanel.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        mobileMenuBtn.addEventListener('click', openMobileMenu);
+        mobileMenuClose.addEventListener('click', closeMobileMenu);
+        mobileMenuOverlay.addEventListener('click', closeMobileMenu);
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links-mobile a').forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+        
+        // Mobile CTA button
+        if (mobileCta) {
+            mobileCta.addEventListener('click', function() {
+                alert('Get Started clicked!');
+                closeMobileMenu();
+            });
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+                header.style.boxShadow = '0 4px 20px rgba(0,0,0,0.05)';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+                header.style.boxShadow = 'none';
+            }
+        });
+
+        // Animation on scroll
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.service-item, .tech-card, .case-card, .why-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
